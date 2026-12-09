@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basketball Education Game | SMKN 6 PANGKEP</title>
+<style>
+:root{--navy:#10243d;--blue:#1769aa;--orange:#f28c28;--cream:#fff8ed;--ink:#182536;--muted:#617084}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f2f6fa;color:var(--ink)}
+header{background:linear-gradient(120deg,#10243d,#1769aa);color:white;padding:28px 18px 22px}
+.wrap{max-width:1050px;margin:auto}.brand{display:flex;align-items:center;gap:14px}.ball{font-size:42px}
+h1{font-size:clamp(23px,4vw,36px);margin:0 0 7px}.sub{margin:0;color:#dcecff}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav button,.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}
+nav button{background:#ffffff20;color:white}nav button.active,nav button:hover{background:var(--orange);color:#17283c}
+main{max-width:1050px;margin:22px auto;padding:0 16px}.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(120deg,#fff8ed,#fff);border:1px solid #f5d7b3;border-radius:18px;padding:28px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}
+.hero h2{font-size:30px;margin:0 0 10px;color:var(--navy)}.hero p{line-height:1.6;color:var(--muted)}
+.hero-art{font-size:100px;text-align:center;background:#ffead2;border-radius:16px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:18px}
+.card{background:white;border:1px solid #e0e8f0;border-radius:15px;padding:19px;box-shadow:0 5px 18px #10243d0a}
+.card h3{margin:6px 0 8px;color:var(--navy)}.card p{color:var(--muted);line-height:1.5;margin:0}
+.btn{background:var(--orange);color:#17283c;margin-top:12px}.btn.secondary{background:#e6f1fb;color:#14558a}.btn:disabled{opacity:.5;cursor:not-allowed}
+h2.section{color:var(--navy);margin:8px 0 14px}.tag{display:inline-block;background:#e6f1fb;color:#14558a;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:bold}
+ul{line-height:1.8}.question{font-size:19px;font-weight:700;line-height:1.45;margin:15px 0}
+.answers{display:grid;gap:9px}.answer{padding:12px;text-align:left;border:1px solid #d7e0e9;border-radius:10px;background:white;cursor:pointer}.answer:hover{border-color:var(--blue);background:#f1f8ff}
+.answer.correct{background:#e4f7eb;border-color:#39a765}.answer.wrong{background:#fff0ed;border-color:#dc6b58}
+.feedback{margin-top:12px;font-weight:bold;min-height:24px}.progress{height:9px;background:#e2e9f0;border-radius:20px;overflow:hidden}.bar{height:100%;background:var(--orange);width:0}
+input{width:100%;padding:12px;border:1px solid #cbd7e2;border-radius:9px;font-size:16px;margin:7px 0}
+footer{text-align:center;color:#657487;padding:28px 15px;font-size:13px}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.hero-art{font-size:70px}.hero h2{font-size:25px}nav button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><div class="ball">🏀</div><div><h1>BASKETBALL EDUCATION GAME</h1><p class="sub">Media pembelajaran interaktif PJOK · SMKN 6 PANGKEP</p></div></div>
+<nav>
+<button class="active" data-page="home">Beranda</button><button data-page="materi">Materi</button><button data-page="tebak">Tebak Teknik</button><button data-page="kuis">Kuis 20 Soal</button><button data-page="posisi">Posisi Pemain</button>
+</nav>
+</div></header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div><span class="tag">BELAJAR · BERMAIN · BERPRESTASI</span><h2>Asah Pengetahuan Basketmu!</h2><p>Selamat datang di game edukasi bola basket SMKN 6 PANGKEP. Pelajari teknik dasar, kenali posisi pemain, lalu uji kemampuanmu melalui kuis interaktif.</p><button class="btn" onclick="showPage('kuis')">Mulai Kuis →</button></div><div class="hero-art">🏀</div></div>
+<div class="grid">
+<div class="card"><div style="font-size:30px">📘</div><h3>Materi Ringkas</h3><p>Pelajari teknik dasar dan aturan permainan bola basket.</p><button class="btn secondary" onclick="showPage('materi')">Buka Materi</button></div>
+<div class="card"><div style="font-size:30px">🎯</div><h3>Tebak Teknik</h3><p>Tebak nama gerakan berdasarkan petunjuk yang diberikan.</p><button class="btn secondary" onclick="showPage('tebak')">Main Sekarang</button></div>
+<div class="card"><div style="font-size:30px">🏆</div><h3>Kuis 20 Soal</h3><p>Jawab pertanyaan dan lihat nilai akhirmu secara otomatis.</p><button class="btn secondary" onclick="showPage('kuis')">Kerjakan Kuis</button></div>
+</div>
+</section>
+<section id="materi" class="page">
+<h2 class="section">Materi Dasar Bola Basket</h2>
+<div class="grid">
+<div class="card"><h3>🏀 Dribbling</h3><p>Teknik menggiring bola dengan cara memantulkannya ke lantai menggunakan satu tangan secara berulang.</p></div>
+<div class="card"><h3>🤝 Passing</h3><p>Teknik mengoper bola kepada teman. Contohnya chest pass (operan dada), bounce pass (operan pantul), dan overhead pass (operan atas kepala).</p></div>
+<div class="card"><h3>🎯 Shooting</h3><p>Teknik melempar bola ke arah ring untuk memperoleh angka.</p></div>
+<div class="card"><h3>🚀 Lay-up</h3><p>Tembakan jarak dekat ke ring yang dilakukan setelah melangkah mendekati keranjang.</p></div>
+<div class="card"><h3>🔄 Pivot</h3><p>Gerakan memutar badan dengan satu kaki sebagai poros, sementara kaki lainnya dapat melangkah.</p></div>
+<div class="card"><h3>🛡️ Rebound</h3><p>Usaha mengambil bola pantul setelah tembakan tidak masuk ke ring.</p></div>
+</div>
+<div class="card" style="margin-top:15px"><h3>Aturan Singkat</h3><ul><li>Setiap tim memainkan 5 pemain di lapangan.</li><li>Tujuan permainan adalah mencetak angka dengan memasukkan bola ke ring lawan.</li><li>Pemain tidak boleh berjalan atau berlari sambil memegang bola tanpa melakukan dribble.</li><li>Kontak fisik yang tidak sesuai aturan dapat dinyatakan sebagai pelanggaran.</li></ul></div>
+</section>
+<section id="tebak" class="page">
+<h2 class="section">Game Tebak Teknik</h2><div class="card"><span class="tag">5 TANTANGAN</span><div id="guessText" class="question">Tekan mulai untuk bermain.</div><div id="guessAnswers" class="answers"></div><div id="guessFeedback" class="feedback"></div><button class="btn" id="guessStart" onclick="startGuess()">Mulai / Ulangi</button><p id="guessScore"></p></div>
+</section>
+<section id="kuis" class="page">
+<h2 class="section">Kuis Bola Basket – 20 Soal</h2><div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><b id="qCount">Soal 1 dari 20</b><b id="qScore">Skor: 0</b></div><div class="progress" style="margin-top:12px"><div class="bar" id="qBar"></div></div><div id="quizArea"><div id="qText" class="question"></div><div id="qAnswers" class="answers"></div><div id="qFeedback" class="feedback"></div><button class="btn" id="nextQ" disabled onclick="nextQuestion()">Soal Berikutnya →</button></div><div id="quizResult" style="display:none"></div><button class="btn secondary" onclick="startQuiz()">Mulai / Ulangi Kuis</button></div>
+</section>
+<section id="posisi" class="page">
+<h2 class="section">Kenali 5 Posisi Pemain</h2><div class="grid">
+<div class="card"><h3>1. Point Guard (PG)</h3><p>Pengatur serangan dan membantu mengatur alur permainan tim.</p></div>
+<div class="card"><h3>2. Shooting Guard (SG)</h3><p>Pemain yang umumnya memiliki kemampuan menembak yang baik.</p></div>
+<div class="card"><h3>3. Small Forward (SF)</h3><p>Pemain serbaguna yang membantu menyerang maupun bertahan.</p></div>
+<div class="card"><h3>4. Power Forward (PF)</h3><p>Membantu perebutan rebound dan bermain di area dekat ring.</p></div>
+<div class="card"><h3>5. Center (C)</h3><p>Biasanya bermain dekat ring dan berperan dalam rebound serta pertahanan.</p></div>
+</div>
+</section>
+</main>
+<footer>© 2026 · PJOK SMKN 6 PANGKEP · Basketball Education Game<br>Belajar, Bermain, Bergerak, dan Berprestasi.</footer>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('active',https://www.google.com/url?q=http://p.id&source=gmail&ust=1796797952466000&sa=E===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',https://www.google.com/url?q=http://b.dataset.page&source=gmail&ust=1796797952466000&sa=E===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(https://www.google.com/url?q=http://b.dataset.page&source=gmail&ust=1796797952466000&sa=E)));
+const guesses=[
+{q:'Gerakan memantulkan bola ke lantai sambil bergerak disebut …',a:['Dribbling','Shooting','Rebound','Pivot'],c:0},
+{q:'Operan bola yang dilakukan dari depan dada disebut …',a:['Overhead pass','Chest pass','Bounce pass','Baseball pass'],c:1},
+{q:'Gerakan memasukkan bola ke ring dengan langkah mendekat disebut …',a:['Pivot','Rebound','Lay-up','Dribbling'],c:2},
+{q:'Gerakan berputar dengan satu kaki sebagai poros disebut …',a:['Shooting','Passing','Rebound','Pivot'],c:3},
+{q:'Usaha mengambil bola pantul dari tembakan yang gagal disebut …',a:['Rebound','Dribbling','Chest pass','Lay-up'],c:0}
+];let gi=0,gs=0,glocked=false;
+function startGuess(){gi=0;gs=0;glocked=false;renderGuess()}
+function renderGuess(){document.getElementById('guessFeedback').textContent='';document.getElementById('guessScore').textContent='Skor: '+gs;let d=guesses[gi];document.getElementById('guessText').textContent=(gi+1)+'. '+d.q;let box=document.getElementById('guessAnswers');box.innerHTML='';d.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>guessAnswer(i,b);box.appendChild(b)})}
+function guessAnswer(i,el){if(glocked)return;glocked=true;let d=guesses[gi];if(i===d.c){gs+=20;el.classList.add('correct');document.getElementById('guessFeedback').textContent='Benar! +20 poin.'}else{el.classList.add('wrong');document.getElementById('guessFeedback').textContent='Belum tepat. Jawaban: '+d.a[d.c]}document.querySelectorAll('#guessAnswers button').forEach(b=>b.disabled=true);document.getElementById('guessScore').textContent='Skor: '+gs+' / 100';let btn=document.getElementById('guessStart');btn.textContent=gi===4?'Main Lagi':'Lanjutkan';btn.onclick=()=>{if(gi===4){startGuess()}else{gi++;glocked=false;renderGuess()}}}
+const questions=[
+['Berapa jumlah pemain satu tim yang berada di lapangan dalam permainan bola basket?',['4 pemain','5 pemain','6 pemain','7 pemain'],1,'Satu tim memainkan lima pemain di lapangan.'],
+['Apa tujuan utama permainan bola basket?',['Menjatuhkan lawan','Memasukkan bola ke ring lawan','Menendang bola','Melempar bola keluar lapangan'],1,'Tim berusaha mencetak angka ke ring lawan.'],
+['Teknik menggiring bola disebut …',['Passing','Shooting','Dribbling','Pivot'],2,'Dribbling adalah menggiring bola dengan memantulkannya ke lantai.'],
+['Operan dari depan dada disebut …',['Chest pass','Bounce pass','Overhead pass','Side pass'],0,'Chest pass dilakukan dari depan dada.'],
+['Operan yang dipantulkan ke lantai disebut …',['Chest pass','Bounce pass','Overhead pass','Behind pass'],1,'Bounce pass diarahkan ke lantai agar memantul ke teman.'],
+['Tembakan ke arah ring disebut …',['Pivot','Passing','Shooting','Dribbling'],2,'Shooting adalah usaha memasukkan bola ke ring.'],
+['Gerakan berputar dengan satu kaki sebagai poros disebut …',['Pivot','Lay-up','Rebound','Screen'],0,'Pivot menggunakan satu kaki sebagai poros.'],
+['Mengambil bola pantul dari tembakan yang gagal disebut …',['Passing','Rebound','Dribbling','Steal'],1,'Rebound adalah mengambil bola pantul.'],
+['Tembakan dekat ring setelah melangkah disebut …',['Lay-up','Pivot','Chest pass','Dribble'],0,'Lay-up merupakan tembakan jarak dekat dengan langkah menuju ring.'],
+['Posisi pengatur serangan disebut …',['Center','Power Forward','Point Guard','Small Forward'],2,'Point Guard membantu mengatur alur serangan.'],
+['Posisi yang sering berperan sebagai penembak disebut …',['Shooting Guard','Center','Power Forward','Point Guard'],0,'Shooting Guard umumnya memiliki kemampuan menembak yang baik.'],
+['Posisi yang sering bermain dekat ring dan membantu rebound adalah …',['Point Guard','Center','Shooting Guard','Small Forward'],1,'Center biasanya berperan dekat ring.'],
+['Operan dari atas kepala disebut …',['Bounce pass','Chest pass','Overhead pass','Dribble pass'],2,'Overhead pass dilakukan dari atas kepala.'],
+['Apa yang harus dilakukan saat bergerak membawa bola?',['Memeluk bola terus','Melakukan dribbling','Menendang bola','Melempar keluar'],1,'Pemain perlu melakukan dribbling saat bergerak membawa bola.'],
+['Bola basket dimainkan oleh …',['Dua tim','Tiga tim','Satu tim','Empat tim'],0,'Permainan mempertemukan dua tim.'],
+['Manakah yang termasuk teknik dasar bola basket?',['Servis','Smash','Dribbling','Heading'],2,'Dribbling merupakan salah satu teknik dasar bola basket.'],
+['Pemain yang membantu pertahanan dan serangan secara serbaguna biasanya …',['Small Forward','Wasit','Penonton','Pelatih'],0,'Small Forward merupakan posisi yang serbaguna.'],
+['Apa nama alat utama dalam permainan bola basket?',['Raket','Bola basket','Tongkat','Shuttlecock'],1,'Permainan menggunakan bola basket dan ring.'],
+['Jika bola masuk dari garis tembakan bebas, nilainya …',['1 poin','2 poin','3 poin','4 poin'],0,'Tembakan bebas bernilai satu poin.'],
+['Sikap sportif dalam permainan ditunjukkan dengan …',['Mengejek lawan','Mematuhi aturan dan menghormati lawan','Mendorong lawan','Mengabaikan wasit'],1,'Sportivitas berarti menghormati lawan dan mematuhi aturan.']
+];let qi=0,score=0,answered=false;
+function startQuiz(){qi=0;score=0;document.getElementById('quizResult').style.display='none';document.getElementById('quizArea').style.display='block';renderQ()}
+function renderQ(){answered=false;let q=questions[qi];document.getElementById('qCount').textContent='Soal '+(qi+1)+' dari 20';document.getElementById('qScore').textContent='Skor: '+score;document.getElementById('qBar').style.width=(qi/20*100)+'%';document.getElementById('qText').textContent=q[0];document.getElementById('qFeedback').textContent='';document.getElementById('nextQ').disabled=true;document.getElementById('nextQ').textContent=qi===19?'Lihat Hasil':'Soal Berikutnya →';let box=document.getElementById('qAnswers');box.innerHTML='';q[1].forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>answerQ(i,b);box.appendChild(b)})}
+function answerQ(i,el){if(answered)return;answered=true;let q=questions[qi];if(i===q[2]){score+=5;el.classList.add('correct');document.getElementById('qFeedback').textContent='Benar! '+q[3]}else{el.classList.add('wrong');document.getElementById('qFeedback').textContent='Belum tepat. '+q[3];document.querySelectorAll('#qAnswers button')[q[2]].classList.add('correct')}document.querySelectorAll('#qAnswers button').forEach(b=>b.disabled=true);document.getElementById('qScore').textContent='Skor: '+score;document.getElementById('nextQ').disabled=false}
+function nextQuestion(){if(!answered)return;if(qi<19){qi++;renderQ()}else{document.getElementById('quizArea').style.display='none';document.getElementById('qBar').style.width='100%';let level=score>=90?'Sangat Baik':score>=80?'Baik':score>=70?'Cukup':'Perlu Belajar Lagi';let r=document.getElementById('quizResult');r.style.display='block';r.innerHTML='<h2>Hasil Kuis</h2><div style="font-size:42px;font-weight:bold;color:#1769aa">'+score+'/100</div><h3>'+level+'</h3><p>Terima kasih sudah mengikuti kuis. Pelajari kembali materi untuk meningkatkan pemahamanmu.</p>'}}
+startQuiz();startGuess();
+</script>
+</body></html>
